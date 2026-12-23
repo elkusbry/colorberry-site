@@ -5,33 +5,141 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1b1720;--ink:#f3eef6;--muted:#b3a9bd;--accent:#ff6b9a;--card:#26212c}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 16px 64px}h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
-h2{font-size:1.25rem;margin:32px 0 8px}a{color:var(--accent)}p,li{color:var(--ink)}em{color:var(--muted)}
+h2{font-size:1.25rem;margin:32px 0 8px}h3{font-size:1.05rem;margin:24px 0 8px}a{color:var(--accent)}p,li{color:var(--ink)}em{color:var(--muted)}
 nav{display:flex;gap:16px;margin-bottom:32px;font-weight:600}nav a{text-decoration:none}
 .card{background:var(--card);border-radius:16px;padding:16px 20px;margin:16px 0}
 </style></head><body><main>
 <nav><a href="../">Colorberry</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav>
 <h1>Colorberry Privacy Policy</h1>
-<p><em>Last updated: November 9, 2026</em></p>
-<p>Colorberry is a coloring app for families. This policy explains what happens to information when you use it. Short version: we (the developer) don't run any servers, don't have accounts, don't show ads and don't track you.</p>
+<p><em>Last updated: December 23, 2026</em></p>
+<p>Colorberry is a coloring app for families. This policy explains what happens to
+information when you use it. Short version: we (the developer) don't have
+accounts, don't show ads, don't track you and don't collect your family's
+drawings or kids' names. The app does use a few small online services, listed
+below, so you can see exactly what leaves your device.</p>
 <h2>What we collect</h2>
-<p><strong>We don't collect or see any of your data.</strong> Colorberry has no analytics, no advertising, no third-party tracking SDKs and no developer-run server.</p>
-<h2>Making a new picture (Google Gemini)</h2>
-<p>"Make a new picture" is for grown-ups only: it opens behind a parental gate, and only works after a grown-up enters their own Google Gemini API key and agrees in a consent prompt that names Google Gemini. When a grown-up makes a picture, the app sends the picture idea (the words typed or spoken, for example "a cat in a rocket") to Google's Gemini API, together with fixed drawing instructions, so Gemini can draw a coloring page. That's the only thing sent: no name, no account details, no device identifiers, no photos or drawings.</p>
-<ul><li>The request goes straight from the device to Google under the grown-up's own API key. We never receive it.</li><li>Google handles it under the terms and privacy policy that apply to that key (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a> and <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Depending on the Google account and billing setup, Google may keep or use prompts as described in those terms.</li><li>The API key is stored in the device's Keychain and isn't shared with us.</li><li>If no key is entered, nothing is sent to Google.</li></ul>
-<h2>Speaking a picture idea</h2>
-<p>The microphone button uses Apple's speech recognition to turn speech into text. The app asks for on-device recognition when the device supports it; otherwise Apple may process the audio under Apple's privacy policy. The app doesn't record or keep audio.</p>
+<p><strong>We don't collect or read your family's data.</strong> Colorberry has no analytics, no
+advertising and no third-party tracking SDKs. We don't run a server of our own
+that stores your drawings, profiles or names.</p>
+<h2>What the app connects to</h2>
+<ul>
+<li><strong>Your family's iCloud (Apple CloudKit).</strong> Kids' nicknames, picture avatars and
+  finished drawings are stored on the device and, if iCloud is on, in the
+  family's own private iCloud storage. See "Drawings, kids' names and family
+  sharing" below. Apple stores this data; we as the developer can't access it.</li>
+<li><strong>New coloring pictures (CloudKit public database).</strong> The app checks the
+  developer's CloudKit public database (a database Apple hosts for the app and
+  the developer manages) for new coloring pages and downloads them, so they
+  show up without an app update. The app only reads from it here. Nothing about
+  your family is sent in this check, apart from what any request to Apple's
+  servers involves.</li>
+<li><strong>App settings (CloudKit public database).</strong> The app reads one small settings
+  record from the same database, such as how many new pictures arrive at a time.
+  It only reads it. Nothing about your family is sent, apart from what any
+  request to Apple's servers involves.</li>
+<li><strong>Reply notes for sharing with one link (CloudKit public database).</strong> When two
+  families share with each other using one link, the app leaves a small note in
+  this same public database so the other family's app can pick it up. See
+  "Sharing back with one link" below.</li>
+<li><strong>A free unlock to give (CloudKit public database).</strong> This isn't switched on
+  yet. This is how it will work when it is. A family that bought
+  "Unlock everything" can give another family a free unlock. When a grown-up
+  sends that gift, the app takes one App Store code from this same public
+  database and leaves a note saying the code is taken. A family that unlocks
+  with a code leaves a note saying a gift was used. Neither note holds a name.
+  See "Giving a free unlock" below.</li>
+<li><strong>App Store version check.</strong> About once a day the app asks Apple's public App
+  Store lookup (<code>itunes.apple.com</code>) whether a newer Colorberry is available. It
+  sends the app's bundle ID and the device's store country, and nothing about
+  your family or device. A grown-up sees the answer, behind the parental gate,
+  as an "Update" link.</li>
+<li><strong>Share nearby.</strong> While a grown-up has "Share nearby" open (in Grown-ups ›
+  Family &amp; sharing), the device advertises the chosen kid's nickname and picture
+  avatar to other nearby devices on the local network, and nothing else. It stops
+  when the screen is closed. iOS asks for Local Network permission first.</li>
+</ul>
 <h2>Drawings, kids' names and family sharing (iCloud)</h2>
-<p>Kids' nicknames, picture avatars and finished drawings are stored on the device and, if iCloud is on, in the family's own private iCloud (CloudKit) storage. Apple stores this data; we as the developer can't access it. It's shared only with family devices and with friends' families that a grown-up invites. Invites are links a grown-up sends; on the other side, a grown-up has to pass a check before anyone can join. Whoever opens a link can join until the grown-up who sent it removes them, so send invites only to people you know. A grown-up can see who joined, remove anyone, stop any share, or remove a kid at any time, which deletes that kid's data everywhere it was shared.</p>
-<p>If a grown-up allows it, the app icon shows a badge with how many friends' pictures are new. Colorberry doesn't send notifications, alerts or sounds, and the badge is worked out on the device.</p>
-<p>"Save to Photos" saves a copy of a finished picture to the device's Photos library. Those copies stay in Photos if a drawing is later deleted in the app.</p>
+<p>Kids' nicknames, picture avatars and finished drawings are stored on the device
+and, if iCloud is on, in the family's own private iCloud (CloudKit) storage.
+Apple stores this data; we as the developer can't access it. It's shared only
+with family devices and with friends' families that a grown-up invites.</p>
+<p>When a kid has approved friends, a new finished picture is shared with them by
+default. A grown-up or kid can turn sharing off for any picture on the Done
+screen or in My Art. Pictures colored before a friend joined stay private until
+someone shares them. Friends can only look: there are no likes, comments or
+search.</p>
+<p>Invites are links a grown-up sends (or a QR code, or "Share nearby" for two
+devices in the same room). On the other side, a grown-up has to pass a check
+before anyone can join. A link to a friend's pictures stops letting new people
+in about a day after someone first joins, so a forwarded link can't add
+strangers; send invites only to people you know. A grown-up can see who joined,
+remove anyone, stop any share, or remove a kid at any time, which deletes that
+kid's data everywhere it was shared.</p>
+<p>If a grown-up allows it, the app icon shows a badge with how many friends'
+pictures are new. Colorberry doesn't send notifications, alerts or sounds, and
+the badge is worked out on the device.</p>
+<p>"Save to Photos" saves a copy of a finished picture to the device's Photos
+library. Those copies stay in Photos if a drawing is later deleted in the app.</p>
+<h3>Giving a free unlock</h3>
+<p>This isn't switched on yet. This is how it will work when it is.</p>
+<p>When a grown-up sends their family's free unlock, the app saves a small note in
+the developer's CloudKit public database so that the same code isn't given to
+two families. The note holds a scrambled number made from the purchase (a
+one-way hash: it can't be turned back into the purchase, and it holds no name,
+email or price). Apple's records show which iCloud user created it. The code
+itself is sent by the grown-up, in a message they choose to send, and is
+redeemed with Apple in the App Store. We can't see who a gift was sent to.</p>
+<p>So that we can tell whether gifts get used, the app of a family that unlocked
+with a code also saves one small note in that database. It holds the gift's
+number (only when the gift came with a sharing link; otherwise a scrambled
+number made from the redemption, like the one above) and how many families that family shares pictures with, as a number up
+to 9. It holds no names, nicknames, emails or drawings, and we can't tell which
+family it is. Apple's records show which iCloud user created it.</p>
+<h3>Sharing back with one link</h3>
+<p>When one family opens another family's link and chooses to share with them in
+return, the app saves a small "reply note" in the developer's CloudKit public
+database. It holds the link the other family needs and the sharing kids'
+nicknames, and, for families with more than one Apple ID, the list of that
+family's CloudKit user identifiers (not names or emails) so all their devices can join. The note is
+encrypted on the device with a key that's passed along only through the shared
+gallery, and we don't have that key, so we can't read it. Even so, the note
+sits in a database that we administer, and Apple's records show which iCloud
+user created it. The app deletes its reply notes after about a month; the
+identifier-list note is not deleted automatically, but it's unreadable without the
+key. No drawings are stored there.</p>
 <h2>Settings on the device</h2>
-<p>The daily picture limit and a count of pictures made (to estimate Gemini costs) are kept on the device only.</p>
+<p>Home-screen options (such as hiding colored pictures) and the app's own
+progress are kept on the device only.</p>
+<h2>Not in the current version: "Make a new picture" (Google Gemini)</h2>
+<p>The current version of Colorberry doesn't include "Make a new picture" or the
+microphone button for saying a picture idea; the feature is switched off, and the app
+sends nothing to Google. We plan to describe it here, and update the date
+above, if it comes back. This is how it works in the code today so you know
+what to expect:</p>
+<ul>
+<li>It would be for grown-ups only: behind a parental gate, and only after a
+  grown-up enters their own Google Gemini API key and agrees in a consent
+  prompt that names Google Gemini.</li>
+<li>It would send the picture idea (the words typed or spoken, for example "a cat
+  in a rocket") to Google's Gemini API, together with fixed drawing
+  instructions, straight from the device under the grown-up's own API key. We
+  would never receive it. Nothing else would be sent: no name, account details,
+  device identifiers, photos or drawings.</li>
+<li>Google would handle it under the terms and privacy policy that apply to that
+  key (<a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a> and <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</li>
+<li>The key would be kept in the device's Keychain and not shared with us.</li>
+<li>Spoken ideas would use Apple's speech recognition, on the device when the
+  device supports it. The app wouldn't record or keep audio.</li>
+</ul>
 <h2>Children</h2>
-<p>Colorberry is meant to be set up by a parent or guardian. Making new pictures with Google Gemini is a grown-ups-only feature behind a parental gate, so children don't send anything to Google. We don't knowingly collect personal information from children.</p>
+<p>Colorberry is meant to be set up by a parent or guardian. There are no
+accounts, and children don't send anything to third parties. We don't knowingly collect personal information from children.</p>
 <h2>Deleting your data</h2>
-<p>Delete drawings or kids inside the app, or delete the app. To remove iCloud copies, go to Settings &gt; [your name] &gt; iCloud &gt; Manage Storage &gt; Colorberry.</p>
+<p>Delete drawings or kids inside the app, or delete the app. To remove iCloud
+copies, go to Settings &gt; [your name] &gt; iCloud &gt; Manage Storage &gt; Colorberry.</p>
 <h2>Changes</h2>
-<p>If this policy changes, we'll update the date above and the policy in the app's App Store listing.</p>
+<p>If this policy changes, we'll update the date above and the policy in the app's
+App Store listing.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:bryan@4thcoach.com">bryan@4thcoach.com</a></p>
 </main></body></html>
